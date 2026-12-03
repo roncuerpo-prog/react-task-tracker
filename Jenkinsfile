@@ -1,5 +1,4 @@
 
-
 pipeline {
     agent any
 
@@ -70,6 +69,22 @@ pipeline {
             }
             steps {
                 bat 'npm run build'
+            }
+        }
+
+        stage('Archive Artifact') {
+            when {
+                branch 'main'
+            }
+            steps {
+                script {
+                    def artifactName = "react-app-${env.BUILD_NUMBER}.tar.gz"
+
+                    bat "tar -czf ${artifactName} -C dist ."
+
+                    archiveArtifacts artifacts: artifactName,
+                                     fingerprint: true
+                }
             }
         }
     }
