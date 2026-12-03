@@ -1,4 +1,5 @@
 
+
 pipeline {
     agent any
 
@@ -27,6 +28,36 @@ pipeline {
         stage('Coverage') {
             steps {
                 bat 'npm run test:coverage'
+            }
+        }
+
+        stage('SonarQube Analysis') {
+            when {
+                branch 'main'
+            }
+            steps {
+                script {
+                    def scannerHome = tool 'SonarScanner'
+                    withSonarQubeEnv('SonarQube') {
+                        bat "\"${scannerHome}\\bin\\sonar-scanner.bat\""
+                    }
+                }
+            }
+        }
+
+        stage('Quality Gate') {
+            when {
+                branch 'main'
+            }
+            steps {
+                timeout(time: 5, unit: 'MINUTES') {
+                    script {
+                        def qualityGate = waitForQualityGate()
+                        if (qualityGate.status != 'OK') {
+                            error "Quality Gate failed: ${qualityGate.status}"
+                        }
+                    }
+                }
             }
         }
 
