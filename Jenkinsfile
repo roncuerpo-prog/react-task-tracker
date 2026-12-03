@@ -80,7 +80,10 @@ pipeline {
                 script {
                     def artifactName = "react-app-${env.BUILD_NUMBER}.tar.gz"
 
-                    bat "tar -czf ${artifactName} -C dist ."
+                    bat 'if not exist deployment mkdir deployment'
+                    bat 'xcopy /E /I /Y dist deployment\\dist'
+                    bat 'copy /Y Dockerfile deployment\\Dockerfile'
+                    bat "tar -czf ${artifactName} -C deployment ."
 
                     archiveArtifacts artifacts: artifactName,
                                      fingerprint: true
