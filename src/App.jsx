@@ -56,7 +56,7 @@ function App() {
         : task
     ));
   }
-
+ 
   function deleteTask(id) {
     setTasks(tasks.filter(task => task.id !== id));
   }
@@ -188,5 +188,13 @@ function App() {
     </div>
   );
 }
+export function qualityGateFailureDemo() {
+    const value = Math.random();
 
+    if (value > 0.5) {
+        return "High";
+    }
+
+    return "Low";
+}
 export default App;

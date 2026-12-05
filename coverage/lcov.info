@@ -17,7 +17,8 @@ FN:139,(anonymous_13)
 FN:156,(anonymous_14)
 FN:162,(anonymous_15)
 FN:172,(anonymous_16)
-FNF:17
+FN:191,qualityGateFailureDemo
+FNF:18
 FNH:16
 FNDA:18,App
 FNDA:5,(anonymous_1)
@@ -36,6 +37,7 @@ FNDA:0,(anonymous_13)
 FNDA:7,(anonymous_14)
 FNDA:1,(anonymous_15)
 FNDA:1,(anonymous_16)
+FNDA:0,qualityGateFailureDemo
 DA:6,18
 DA:7,5
 DA:8,5
@@ -75,7 +77,11 @@ DA:139,0
 DA:157,7
 DA:162,1
 DA:172,1
-LF:39
+DA:192,0
+DA:194,0
+DA:195,0
+DA:198,0
+LF:43
 LH:37
 BRDA:8,0,0,5
 BRDA:8,0,1,5
@@ -97,6 +103,8 @@ BRDA:149,8,0,11
 BRDA:149,8,1,7
 BRDA:165,9,0,1
 BRDA:165,9,1,6
-BRF:20
+BRDA:194,10,0,0
+BRDA:194,10,1,0
+BRF:22
 BRH:17
 end_of_record
